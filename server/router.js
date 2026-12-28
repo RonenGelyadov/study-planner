@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import authController from './controllers/authController.js';
-import coursesController from './controllers/coursesController.js';
-import tasksController from './controllers/tasksController.js';
+import authRouter from './routes/auth.js';
+import coursesRouter from './routes/courses.js';
+import tasksRouter from './routes/tasks.js';
 
 const router = Router();
 
-router.use('/api/auth', authController);
-router.use('/api/courses', coursesController);
-router.use('/api/tasks', tasksController);
+router.use('/api/auth', authRouter);
+router.use('/api/courses', coursesRouter);
+router.use('/api/tasks', tasksRouter);
 
 export default router;

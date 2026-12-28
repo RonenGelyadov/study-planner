@@ -1,9 +1,11 @@
-import { Router } from 'express';
+import User from '../models/User.js';
 
-const router = Router();
+export const registerUser = async (req, res) => {
+  const { name, email, password } = req.body;
+  res.send({ name, email, password });
+};
 
-router.get('/', (req, res) => {
-  res.send({ message: 'This is the Auth route' });
-});
-
-export default router;
+export const loginUser = async (req, res) => {
+  const { email, password } = req.body;
+  res.send({ email, password });
+};
