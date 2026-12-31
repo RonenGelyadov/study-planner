@@ -2,8 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
-const HASH_ROUNDS = 10;
-
+const saltRounds = 10;
 const JWT_SECRET = process.env.JWT_SECRET;
 
 export const registerUser = async (req, res) => {
@@ -14,7 +13,7 @@ export const registerUser = async (req, res) => {
       return res.status(409).send({ message: 'email already exists' });
     }
 
-    const hash = await bcrypt.hash(req.validatedData.password, HASH_ROUNDS);
+    const hash = await bcrypt.hash(req.validatedData.password, saltRounds);
 
     const newUser = new User({ ...req.validatedData, password: hash });
     await newUser.save();
